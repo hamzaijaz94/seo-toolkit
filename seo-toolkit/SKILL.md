@@ -219,6 +219,7 @@ Google Business Profile, NAP consistency, citations, reviews, location pages, Lo
 
 ### 18. Traffic drop diagnosis
 After a core update, wait at least one full week after Google marks the rollout complete, then compare that week with the week before the rollout began (Google's own guidance). Compare drop date with known Google updates, check technical causes, tracking errors, seasonality, SERP changes. Give the most likely cause with evidence and a recovery plan.
+Preannounced core updates (first seen Nov 24, 2026, for December 2026): before the start date is announced, save a Search Console baseline (clicks, impressions, top queries and pages, module 13), pause mass publishing, and after the rollout ends wait a full week before comparing. Update focus was longer, complex questions and personalization, so rank trackers show one position while real users see different results; judge by Search Console data.
 
 ### 19. Reporting
 Monthly report: clicks, impressions, CTR, position, conversions, gaining and losing pages and queries, the GEO query finder table with fixes done and pending, work done, next month plan. Plain words.
@@ -238,6 +239,7 @@ Check that GA4 (or the site's analytics) is installed once, without duplicate ta
 
 ### 28. Spam policy safety check
 Run before any programmatic or AI assisted publishing, after any traffic drop, and monthly. Check the site against Google's spam policies, which since May 2026 apply to AI Overviews and AI Mode too: scaled content abuse (many low value pages, including mass AI pages), doorway and thin location pages, site reputation abuse (third party content riding the domain), expired domain abuse, thin affiliation, scraping, cloaking, hidden text, keyword stuffing, link spam and inauthentic mentions. Open Search Console Manual actions and Security issues. For each risky page set: improve with unique value, merge, noindex or remove. If a spam update hit the site, pause mass publishing until the audit is done. Report: Risk | Evidence (URLs) | Severity | Fix.
+Google ran a December 2026 spam update on Dec 8 to 9; after any spam update, re-run this check and look at Manual actions.
 
 ### 29. Win a target keyword (best shot at position 1)
 Use when the owner wants a specific keyword or page at the top. No guarantee, but this is the full method:
@@ -286,6 +288,7 @@ For full audits, plans and reports the user will keep or share, deliver as a doc
 
 ## Changelog
 
+- 2026-12-14: Google preannounced the December 2026 core update on Nov 24 (first time ever; longer, complex questions and personalization; start date not announced) and ran a December 2026 spam update Dec 8 to 9; Search Console also got an API for AI performance data (Dec 9). Added notes to modules 18 and 28 (baseline before the update starts, pause mass publishing, wait a week after it ends, re-check spam safety). Sources: https://www.searchenginejournal.com/google-december-2026-core-update/598760/, https://www.seroundtable.com/google-december-2026-core-update-preannounced-42615.html, https://www.seroundtable.com/december-2026-google-webmaster-report-42657.html.
 - 2026-12-14: Added a vocabulary map for SEO, AEO, GEO, AIO and SXO to module 9 and an SXO conversion check to module 11, so client and course terms map onto existing modules. Source: a practitioner reel (modernmarketer, single source), so only labels and a conversion check were added; its FAQ and schema claim was not added because FAQ rich results were removed (see 2026-12-01).
 One line per update: date, what changed, source link. Newest at the top.
 - 2026-12-09: Added hidden technical checks to module 1 (crawl waste, JavaScript rendering test, orphan and link equity audits, schema gaps), per page type speed, render blocking and mobile tap target checks to module 11, the easy win keyword test to module 3, a backlink quality test to module 16, a term list note to module 7, and a 30 day new site sprint to Step 3. Ideas came from a practitioner video series (Ghulam Ali SEO, single source), kept only where they match official documentation: https://developers.google.com/crawling/docs/faceted-navigation, https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget, https://support.google.com/webmasters/answer/9679690, https://support.google.com/webmasters/answer/11626894, https://web.dev/articles/accessible-tap-targets. Not added on purpose: FAQ and HowTo markup for rich results (no longer shown), income and traffic claims (unproven), and cracked tool accounts.
