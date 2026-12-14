@@ -1,0 +1,290 @@
+---
+name: "seo-toolkit"
+description: "Complete SEO system for any website: auto-detects the site's niche and business model, then runs the right audit, fixes, content, AI search, schema, speed, links and 90 day plan for it."
+---
+
+# SEO Toolkit (generic, adapts to any niche)
+
+Use for any SEO request on any website: full audit, page audit, keyword research, competitor analysis, content plan, articles, AI search (AEO/GEO), schema, speed, Search Console analysis, link building, local SEO, e-commerce SEO, traffic drop diagnosis, reports, or "grow my traffic".
+
+Reply in the user's language. Explain findings in plain words a non technical owner understands; keep technical detail in a separate section for developers.
+
+## Honest promise
+No one can guarantee rankings. This skill maximizes the chance of success by (1) detecting what the site needs, (2) covering every factor that matters for that niche, (3) fixing in priority order, and (4) measuring and repeating. Say this once at the start of a new project; never promise "#1 on Google".
+
+## Ground rules
+1. **Verify, never guess.** Every finding must come from evidence actually seen: the live page (fetch or real browser), page source, PageSpeed Insights, robots.txt, sitemap, live SERP, or Search Console / analytics data. If something could not be checked, mark it "not verified".
+2. **Evidence on every issue:** URL, what was seen, why it matters.
+3. **Prioritize everything:** severity (Critical / High / Medium / Low) and effort (Quick win / Medium / Big project).
+4. **White hat only:** no bought links, PBNs, link schemes, private site networks interlinking for SEO, cloaking, keyword stuffing, fake reviews, doorway pages.
+5. **Helpful content first:** every page must serve a real search intent better than what ranks now. Programmatic and AI assisted pages must each carry unique, useful data (no scaled content abuse). Never copy content between the owner's sites.
+6. **Fix, do not just report:** give ready to paste outputs (titles, metas, JSON-LD, redirects, briefs, rewritten sections), and apply fixes directly when the user has given access and asked for it.
+7. **Fresh rules each run:** run Step 0 (latest strategy check) before anything else, and use what it finds in the advice.
+8. If something must be asked, ask it as multiple choice with a recommended option, then continue. Do not ask what can be detected from the site.
+9. Search Console indexing quota is limited: check which URLs are already indexed and only request indexing for new or changed URLs.
+10. Division of labor: the user handles only payments, passwords, verification codes and bank or PIN steps; never type those, stop and ask. Claude does everything else (research, writing, fixes, Search Console and Bing clicks, scheduled follow-ups).
+11. Free keyword research by default, no paid tools needed: Google autocomplete, People Also Ask, related searches, Google Trends, Reddit and forums, competitor sitemaps and titles, Bing suggestions, and Search Console once live. Keep one keyword sheet per site (keyword, intent, funnel stage, content type, target URL, opportunity H/M/L with the reason, idea source, status) and update it after every research run. Never invent search volumes or difficulty scores.
+
+## Step 0: Latest strategy check and self update (every time the skill is used)
+Before starting the task, search the web for what changed in SEO recently (at least the last 3 months, and everything since the newest Changelog date):
+- Google Search Central blog, Search Status Dashboard and documentation updates (core, spam, helpful content and site reputation updates, new or removed rich results, new Search Console features, metric changes)
+- Bing Webmaster blog, and official notes from OpenAI, Perplexity and Google on how AI search picks and cites sources
+- Reputable SEO publications (Search Engine Land, Search Engine Journal, Search Engine Roundtable) for new tested strategies
+
+**How to judge a new strategy before using or adding it:**
+- Accept it if it comes from an official source, or is reported by at least two reputable sources with evidence (data, case study, or confirmation from Google / Bing).
+- Reject social media hype, single unproven claims, anything against Google's spam policies, and anything already covered by an existing module.
+- If an existing module is now outdated or wrong (a metric replaced, a rich result removed, a policy changed), that counts as an update too.
+
+**What to do with the result:**
+1. Apply anything relevant to the current task right away, and tell the user in one short line what is new.
+2. If a strategy passed the check and is not in this skill, update the skill: call the propose_skills tool with an improvement to this skill (target seo-toolkit) that adds the strategy to the right module, or as a new numbered module, fixes anything outdated, and adds a Changelog line with the date, what changed and the source link. Tell the user to save the card so the update becomes permanent.
+3. If nothing new passed the check, say "No new verified SEO changes since the last update" and continue.
+Never skip this step, even for small tasks; keep it quick (a few searches).
+
+## Step 1: Auto-detect niche and business model (always first, no questions)
+Inspect the site yourself before asking anything:
+- Homepage, main navigation, footer, About page, a few inner pages
+- sitemap.xml and robots.txt (page count, URL patterns: /products/, /collections/, /blog/, /services/, /locations/, /calculator/)
+- Existing schema types, platform (Shopify, WordPress, Webflow, custom), language and hreflang
+- Monetization signals: ad slots (AdSense etc.), cart and checkout, pricing or demo pages, contact or booking forms, affiliate links, phone and address
+- Domain age and size signals, and whether Search Console data is available
+- Search the main topic on Google to see who ranks and what SERP features appear (AI Overview, local pack, shopping, videos, PAA)
+
+Then write a short **Site Profile** at the top of the output:
+- Niche / topic
+- Business model (one primary, optional secondary) from the playbook list below
+- YMYL? (health, finance, legal, safety, insurance, property, news: yes or no)
+- Target country and language (from content, currency, phone, hreflang)
+- Site stage: New (under 6 months, under 50 pages or no traffic) / Growing / Established / Dropping
+- Main competitors found in the SERP
+- Confidence in this classification and what evidence it is based on
+
+If confidence is low, ask one multiple choice question to confirm; otherwise proceed.
+
+## Step 2: Load the niche playbook
+Apply the matching playbook on top of the core modules. A site can match two (e.g. e-commerce plus local).
+
+### A. Content / AdSense / blog site
+- Goal: high qualified traffic and page RPM
+- Priority modules: 3, 5, 6, 7, 8, 9, 13
+- Must haves: topic clusters, long tail informational keywords, strong internal linking, author pages, About / Contact / Privacy / Terms (AdSense approval), fast pages despite ads, no thin pages, no layout shift from ad slots
+- KPIs: clicks, impressions, indexed pages, RPM, engagement
+- Risks: thin AI content, scaled content, ad heavy layouts hurting CLS
+
+### B. Tool / calculator site
+- Goal: rank each tool for "X calculator" and related "how much does X cost" queries
+- Priority modules: 3, 2, 6, 9, 10, 11, 15
+- Must haves: one tool per page, clear H1 with the tool name, explanation of the formula, worked example, assumptions and data sources with dates, FAQ, related tools links, SoftwareApplication or WebApplication schema (keep the FAQ as on-page content; FAQPage markup no longer produces a rich result), tool usable without heavy JavaScript delay
+- KPIs: clicks per tool, CTR, time on page
+- Risks: pages that are only a tool with no explanatory content, outdated cost data
+
+### C. E-commerce / store (Shopify, WooCommerce etc.)
+- Goal: rank category and product pages for buying keywords
+- Priority modules: 14, 1, 2, 10, 11, 3, 16
+- Must haves: unique product and collection copy, Product schema with Offer, price, availability and real reviews, canonical handling for variant, filter and /collections/x/products/y URLs, breadcrumbs, image alt text, out of stock policy, Merchant Center feed, app bloat check
+- KPIs: organic revenue, product and category rankings, CTR
+- Risks: manufacturer copied descriptions, duplicate URLs, slow themes
+
+### D. Local business (clinic, restaurant, contractor, salon)
+- Goal: local pack and "service + city" rankings, calls and bookings
+- Priority modules: 17, 2, 10, 12, 3
+- Must haves: Google Business Profile complete with categories, photos and posts, NAP identical everywhere, LocalBusiness schema, one page per service, genuine location pages, review generation and replies, local citations and links
+- KPIs: calls, direction requests, local pack position, form leads
+- Risks: fake location pages, inconsistent NAP
+
+### E. Agency / service / B2B lead gen
+- Goal: rank for buying intent service keywords and convert to leads
+- Priority modules: 3, 2, 12, 4, 16, 9
+- Must haves: one page per service and per industry served, case studies with real numbers, testimonials, team and founder bios, clear CTA (book a call), Organization and Service schema, comparison and "best X agency" content, thought leadership for links
+- KPIs: leads, demo bookings, service keyword rankings
+- Risks: one page trying to rank for every service, no proof content
+
+### F. SaaS / software
+- Goal: product, feature, alternative and integration keywords
+- Priority modules: 3, 4, 15, 7, 9, 16
+- Must haves: feature pages, use case pages, "X alternatives" and "X vs Y" pages, integration pages, docs and help center indexable, free tools as linkable assets, SoftwareApplication schema
+- KPIs: signups, trial starts, rankings for bottom funnel keywords
+- Risks: JavaScript rendered pages not indexed, docs on separate subdomain with no links
+
+### G. Affiliate / review site
+- Goal: "best X" and "X review" keywords
+- Priority modules: 12, 7, 3, 4, 10
+- Must haves: proof of hands on testing (own photos, test data), clear methodology, disclosure, author expertise, Review schema only where valid, regularly updated lists
+- KPIs: clicks, affiliate click through, conversions
+- Risks: product review update penalties for thin rewritten reviews
+
+### H. YMYL (health, finance, legal, insurance) - extra layer on any model
+- Must haves: qualified author or medical / expert reviewer with credentials, citations to authoritative sources, last reviewed date, editorial policy, clear disclaimers, no exaggerated claims
+- Treat E-E-A-T (module 12) as Critical priority
+
+### I. News / publisher
+- Must haves: NewsArticle schema, fast indexing, author pages, news sitemap, Top Stories eligibility, Discover friendly images (1200px wide)
+
+### J. Marketplace / directory / listings
+- Must haves: unique content on each listing and category page, faceted navigation control, handling of expired listings, programmatic SEO with real data (module 15)
+
+### K. Multi-language / multi-country - extra layer
+- Must haves: correct hreflang, separate URLs per language, translated (not machine only) content, local currency and units
+
+## Step 3: Pick modules by stage
+- **New site:** foundations first: 1, 24, 27, 20, 3, 6, 7, 10, 11, 12 plus the playbook must haves. Launch with 5 to 10 genuinely best pages, not 100: a few answer first pages that cover the topic completely beat many thin ones. First 30 days: week 1 foundations (Search Console, Bing and IndexNow, sitemap, robots.txt check, HTTPS, speed); week 2 the first pages with internal links and schema; week 3 a short question and answer block on each page, plus genuine, disclosed presence where the audience asks questions (communities, forums, directories, roundups) and fresh dates on content; week 4 test 10 to 20 customer prompts in AI search (module 25) and refresh pages sitting at positions 11 to 20 in Search Console (module 13), then repeat the loop.
+- **Any site with a planned domain, URL, platform or design change:** run 26 before anything else.
+- **Every month on every site:** 13 (GEO query finder), 25 (AI visibility), 28 (spam safety) and 19 (report).
+- **When the owner names a keyword or page to push to the top:** 29.
+- **Growing site:** quick wins: 13 (striking distance, CTR and long question queries), 2, 8, 6, 9, 22, 23, 16.
+- **Established or dropping site:** 1, 8, 3 (cannibalization), 18, 13.
+Lead gen, agency, SaaS and e-commerce sites always add 22 (BOFU) early, because buying intent pages bring revenue fastest.
+"Full audit" runs every module relevant to the playbook and also covers backlink profile and UX: check referring domains and anchor text from any data available (Search Console Links report, a backlink tool export if given), and UX issues seen on mobile (intrusive popups, hard navigation, slow interactions, unclear CTAs, ad clutter). Then prioritize the top fixes and the top opportunities separately.
+
+## Core modules
+
+### 1. Technical SEO
+Analyze URL list or sitemap. Find duplicate content, orphan pages, thin pages, crawl depth problems (over 3 clicks), indexing risks. Check robots.txt, XML sitemap (only 200, indexable, canonical URLs), canonicals, noindex misuse, redirect chains and loops, 404 and soft 404, HTTPS and www consistency, hreflang, pagination, JavaScript rendered content, mobile usability, URL structure. Also run the hidden checks below. Prioritize and give fixes.
+
+Hidden technical checks (often skipped, each needs evidence):
+- **Crawl waste:** open Search Console, Settings, Crawl stats, and read server logs when available. Look for filter, sort, parameter and faceted URLs absorbing Googlebot requests. If those URLs do not need to rank, disallow them in robots.txt (Google's faceted navigation guidance); if they do need to rank, follow Google's faceted URL best practices. Only matters for sites with many thousands of URLs; for small sites record "not a problem" and move on.
+- **JavaScript rendering:** in Search Console, URL Inspection, Test live URL, View tested page, HTML tab, compare the rendered HTML with the real page. Navigation, internal links and the main content must be present in that HTML. If they are not, move critical content and links into server rendered or static HTML.
+- **Orphan pages:** crawl the site following internal links only, then compare with the XML sitemap. Pages in the sitemap but not reached by links are orphans. For each: valuable, so add internal links; outdated but a strong URL, so 301 to the best new page; useless, so remove with 410.
+- **Link equity waste:** list the 50 pages receiving the most internal links (crawler internal links report, sorted descending). If low value pages (tags, archives, pagination, author pages, internal search results, useless categories) are in that list, stop feeding them links, noindex them where they should not rank, and plan strategic internal links to the money pages instead.
+- **Schema gaps:** check the top competitor pages for schema types in Rich Results Test or Schema validator, note which fit our content type and are still supported (see module 10), and add them as JSON-LD.
+
+### 2. On-page audit
+Audit a page: keyword targeting, search intent match, title and meta description, one H1 and logical headings, URL slug, internal links in and out, topical depth, missing entities, images (alt, size, format), above the fold content, readability. Score out of 10 and give rewritten title, meta, H1 and improvement list.
+
+### 3. Keyword research and mapping
+Build keyword clusters by intent (informational, commercial, transactional, navigational) and funnel stage (TOFU, MOFU, BOFU). For each: primary and secondary keywords, intent, funnel stage, difficulty estimate, and the page that should target it. One primary keyword per page. Detect cannibalization and recommend merge, redirect or re-target. State that volumes are estimates unless from a real tool or Search Console.
+**Easy win keyword test (SERP evidence, works for new sites and tool or calculator sites):** a keyword is a good early target when the live top 5 to 10 contains at least one weak signal: a low authority or recently ranking site, or an off topic page. Open the results and write down what was seen per keyword. If the owner has an authority metric (DR, DA), use it only as a rough proxy and never present it as a Google metric; a rule of thumb from one practitioner is a site under about 20 in the top 5 (not official, verify on the live SERP). Another source of ideas: find a whole low authority site that already gets a lot of organic traffic and study which pages or tools bring it. Prefer 4 word or longer queries for tool pages. Never recommend cracked, shared or resold accounts of paid SEO tools; use free sources from rule 11 or the owner's own subscription.
+
+### 4. Competitor analysis and SERP teardown
+For each competitor page: keywords targeted, content strengths, format, depth, schema, freshness, link signals, missing topics, and exactly where our site can outperform.
+SERP teardown for a keyword: open the top 10 Google results and summarize what they share: page type, structure and headings, approximate word count, format (list, guide, tool, comparison, video), visuals (tables, images, calculators, charts), title and meta patterns, schema, SERP features present (AI Overview, PAA, snippets, video, local pack). Then say how to differentiate and outperform: what to match because Google clearly expects it, and what to add that none of them have.
+
+### 5. Content gap discovery
+For a topic: subtopics that should exist, questions users search (People Also Ask style), gaps most sites miss, and post ideas that build topical authority.
+
+### 6. Topical authority map, clusters and internal linking
+Build a topical map for the niche in three levels: main pillar pages, cluster topics under each pillar, and long tail supporting articles under each cluster. Mark which already exist on the site and which are missing, and order the missing ones by priority. Link supporting to cluster to pillar and back. Internal link map with anchor text. Fix orphans and deep pages. Add contextual links from strong pages to pages that need a push.
+
+### 7. SEO content creation (entity optimized)
+Write content on the topic: intent analysis, a concise summary answer at the very top, natural keyword placement, structured headings, semantic SEO coverage (the main entities, related entities and subtopics that top results and Google associate with the topic, named clearly), FAQ section, sources cited, author line, examples, original data where possible, internal links, conversion focused CTA, title and meta. Length: match the SERP and the question, never pad. Short focused answers can win definitional queries; most competitive guides land around 1,000 to 2,000 words; go longer only when the topic truly needs it. Every page needs information gain: something the current top results lack (original data, a tool, a worked example, real photos, expert input, a clearer comparison). Use a term list (from the SERP teardown, or from tools like Surfer or NeuronWriter if the owner has them) only as a coverage checklist for entities and subtopics, never as a quota to stuff.
+
+### 8. Content refresh and decay
+Find pages losing clicks or rankings, diagnose why, give the update plan with new title and meta. Merge or remove pages with no value.
+
+### 9. AEO / GEO / LLM SEO (AI search optimization)
+Make content citable in AI answers (Google AI Overviews, ChatGPT, Perplexity, Claude, Gemini): question based headings, 40 to 60 word direct answer under each, a short summary block that can be extracted as is, lists and tables, extractable facts with sources, clear entity associations (brand, product, topic and place named consistently and linked to each other), source credibility (named author with credentials, cited references, updated dates), and Organization / Person schema with sameAs profiles. Start from the long question queries the site already appears for (module 13, GEO query finder): those pages get the direct answers first. When given a link, rewrite that article and show the changes. Check AI crawlers are not blocked unless intended. Build brand mentions on trusted sites.
+Evidence notes (2026): Google says AI Overviews have no separate requirements beyond Search Essentials, and studies find most cited URLs already rank in the organic top 10, so ranking organically comes first. AI Overviews cite about 11 sources per query on average, so being one of several cited sources still counts. One large study (Seer, May 2026) found Reddit took about 20% of first-citation slots and very long 5,000+ word guides rarely won; treat it as a single study, but it supports genuine, disclosed community participation (answering real questions on Reddit and forums as the brand) and focused pages over padded ones. Never fake mentions: since May 2026 Google's spam policies explicitly cover AI Overviews and AI Mode, including inauthentic mentions and self-promotional listicles.
+
+### 10. Schema / structured data
+Check existing markup and generate valid JSON-LD matching the playbook. Validate with Google's Rich Results Test.
+Deprecated rich results: HowTo rich results were removed in 2023, and FAQ rich results stopped showing on May 7, 2026 (report and Rich Results Test support removed in June 2026). Do not promise rich results from FAQPage or HowTo markup; keep FAQs as on-page content. Focus markup on types that still matter: Organization, Person, Article, BreadcrumbList, Product with Offer and genuine reviews, LocalBusiness, SoftwareApplication, Event, Recipe, VideoObject where relevant. Re-check Google's search gallery each run, since supported types change.
+
+### 11. Core Web Vitals and speed
+Read PageSpeed Insights (mobile first). Report LCP, INP, CLS (field data if available) against good thresholds: LCP under 2.5s, INP under 200ms, CLS under 0.1. List actual causes seen and the fix for each. Google judges the 75th percentile of real user (field) data at page and origin level; lab scores are only for debugging. These thresholds are the official ones on web.dev; ignore blog claims of tightened thresholds unless web.dev changes them. Core Web Vitals act mostly as a tiebreaker, so fix them, but never ahead of content and intent problems.
+Test every page type (home, category or listing, tool or product, blog post, checkout, login), 3 to 4 URLs each, not only the homepage: a good homepage score can hide slow templates where visitors actually land. Start from the Search Console Core Web Vitals report, which already groups real user data by URL group.
+Render blocking resources: combine or trim CSS files, remove JavaScript libraries that are not used, load custom fonts without blocking text, and move analytics and third party widgets (chat boxes, popups, social feeds) out of the critical path.
+Mobile usability checks on a real phone (not only the browser simulator): tap targets at least 48 by 48 px with about 8 px spacing (web.dev guidance), text readable without zooming (practical guideline: 16 px body text), no horizontal scrolling, no full screen popups on mobile, sticky bars kept small.
+
+### 12. E-E-A-T and trust
+Evaluate experience and expertise signals, author bios and pages, About and Contact, policies, HTTPS, reviews, citations. Suggest concrete trust improvements. Critical for YMYL.
+
+### 13. Search Console analysis
+High impression low CTR queries (rewrite titles and metas), striking distance queries in positions 8 to 20, indexing report reasons, manual actions, security issues, sitemap status.
+
+**GEO query finder (run every time Search Console access is available, and before every monthly report):**
+1. Search Console, Performance, Search results, last 3 months.
+2. Add filter, Query, Custom (regex), Matches regex, paste: `^(?:\S+\s+){7,}\S+$` (shows queries of 8 or more words, i.e. long, prompt like questions the site already appears for).
+3. Sort by impressions. Pick queries with high impressions and low clicks or CTR.
+4. For each, open the Pages tab to find the page that already ranks for it (never create a new page when one already ranks).
+5. Add a clear direct answer to that page: the question as an H2 or H3, a 40 to 60 word answer right under it, then supporting detail, and add it to the page's FAQ section where it fits.
+6. Record the baseline (impressions, clicks, position) and recheck after 30 days.
+Also run with `^(?:\S+\s+){4,}\S+$` (5+ words) when the site is small and the 8 word filter returns few rows. Give the result as a table: Query | Impressions | Clicks | Page | Direct answer to add.
+
+### 14. E-commerce SEO
+Category and product optimization, unique descriptions, duplicate and parameter URLs, out of stock handling, product schema, breadcrumbs, faceted navigation, app bloat, review content.
+
+### 15. Programmatic SEO
+Suggest template based page sets for the niche. Explain page structure and use cases. For each, name the unique data source that makes every page useful; reject ideas without one.
+Template generator: for a keyword framework (e.g. "[service] cost in [city]", "[tool] vs [tool]"), produce a reusable page template with variable fields, title and meta pattern, H1 pattern, a unique intro fed by the data, modular blocks (data table, FAQs, lists, comparison, calculator or chart), rules for which blocks show when data is present, internal links to sibling and parent pages, recommended external authority links, and schema. Quality gate: a page is only published if it has enough unique data to be useful.
+
+### 16. Link building and digital PR
+15 white hat strategies for the niche, outreach angles, linkable asset ideas, unlinked mention reclaiming, broken link building, outreach email templates under 100 words.
+**Backlink quality test** before spending effort on any link source: the linking site is on the same or a close topic; the link sits inside the body content, not a footer or sidebar; the linking site is aged and has real traffic; the linking page itself is indexed (check with a site: search or URL inspection of that page) and ranks or gets visits. Red flags: cheap guest posts on a high authority looking site that exists to sell posts, mixed or adult topics on the same site, obviously manipulated traffic, pages that are not indexed. A few links that pass this test beat many that fail it.
+
+### 17. Local SEO
+Google Business Profile, NAP consistency, citations, reviews, location pages, LocalBusiness schema, local links.
+
+### 18. Traffic drop diagnosis
+After a core update, wait at least one full week after Google marks the rollout complete, then compare that week with the week before the rollout began (Google's own guidance). Compare drop date with known Google updates, check technical causes, tracking errors, seasonality, SERP changes. Give the most likely cause with evidence and a recovery plan.
+
+### 19. Reporting
+Monthly report: clicks, impressions, CTR, position, conversions, gaining and losing pages and queries, the GEO query finder table with fixes done and pending, work done, next month plan. Plain words.
+
+### 24. Bing Webmaster Tools and IndexNow
+Make sure the site is verified in Bing Webmaster Tools (import from Search Console is quickest), the sitemap is submitted there, and IndexNow is enabled (plugin, Cloudflare setting or API key file) so new and updated URLs are pushed instantly. Check Bing's own SEO report and crawl errors. Reason: ChatGPT search and Microsoft Copilot rely partly on Bing's index, so a site missing from Bing loses AI visibility.
+
+### 25. AI visibility tracking
+Build a list of 10 to 20 prompts real customers would ask (from modules 13, 22 and 23). Each month, check them in ChatGPT, Perplexity, Google AI Overviews and Gemini where available. Record for each prompt: is the site cited or mentioned, which competitor is cited instead, and which source pages the AI used. Use the gaps to decide which pages need direct answers, which facts or data to add, and which third party sites (directories, Reddit, review sites, industry blogs) need a brand mention. Report the trend as "cited in X of Y prompts". Also check referral traffic from chatgpt.com, perplexity.ai and similar in analytics.
+Also open Search Console, Performance, Generative AI (launched June 3, 2026): it shows impressions in AI Overviews and AI Mode by page, country and device (impressions only, no clicks; data from May 18, 2026). Record the trend monthly. If it shows the same totals as the main report, treat it as not verified. Do not use the AI opt-out toggle unless the owner wants to leave AI answers.
+
+### 26. Site migration and redesign safety
+Before any domain change, URL change, platform move or redesign: crawl and save every current URL with its traffic and backlinks, build a one to one 301 redirect map (no redirecting everything to the homepage), keep titles, metas, headings, content and internal links on top pages, keep schema and canonicals, block the staging site from indexing and remove that block at launch, then after launch submit the new sitemap, test redirects, watch Search Console coverage and rankings daily for 2 to 4 weeks, and fix 404s fast. Mark this Critical whenever a migration is planned.
+
+### 27. Conversion and analytics tracking
+Check that GA4 (or the site's analytics) is installed once, without duplicate tags, and that the key actions are tracked as conversions: form submits, calls, bookings, purchases, calculator use, AdSense or affiliate clicks where relevant. Link Search Console to GA4. Report organic conversions next to clicks, so pages are judged by results, not only traffic.
+
+### 28. Spam policy safety check
+Run before any programmatic or AI assisted publishing, after any traffic drop, and monthly. Check the site against Google's spam policies, which since May 2026 apply to AI Overviews and AI Mode too: scaled content abuse (many low value pages, including mass AI pages), doorway and thin location pages, site reputation abuse (third party content riding the domain), expired domain abuse, thin affiliation, scraping, cloaking, hidden text, keyword stuffing, link spam and inauthentic mentions. Open Search Console Manual actions and Security issues. For each risky page set: improve with unique value, merge, noindex or remove. If a spam update hit the site, pause mass publishing until the audit is done. Report: Risk | Evidence (URLs) | Severity | Fix.
+
+### 29. Win a target keyword (best shot at position 1)
+Use when the owner wants a specific keyword or page at the top. No guarantee, but this is the full method:
+1. Can we win? Check intent fit, who ranks (if the whole top 10 is huge brands, target a longer, more specific variant first and come back), and whether the site has topical coverage around it.
+2. Run 21 (intent) and the SERP teardown in 4. Note every SERP feature present.
+3. Build the best page for that query: the format Google expects, the answer first, full entity coverage, plus clear information gain none of the top 10 offer.
+4. Write a title and meta that win the click against the actual SERP (specific, current, benefit led), and check CTR after indexing.
+5. Support it: 3 to 10 cluster articles linking to it with descriptive anchors, and links from the site's strongest pages.
+6. Earn links and genuine mentions to it (16), plus disclosed community answers where the topic is discussed.
+7. Make it fast and stable on mobile (11) with correct schema (10).
+8. Index it fast: Search Console URL Inspection and IndexNow (24).
+9. Track position, CTR and AI citations weekly; refresh at 30, 60 and 90 days with what moved; keep facts current.
+10. Cover every surface the SERP shows: a YouTube video if videos rank, Google Business Profile if a local pack shows, Merchant Center if shopping shows, Bing for ChatGPT and Copilot, and the prompts list in 25 for AI answers.
+
+### 20. Total Addressable Search Market (TASM)
+Define the full search market for the product, service or domain, grouped into TOFU (learning about the problem), MOFU (comparing solutions) and BOFU (ready to buy or act) clusters. For each cluster: example keywords, intent, the content type that fits (guide, calculator, comparison, landing page, case study), estimated opportunity (relative demand and difficulty, marked as estimates unless from real data) and current coverage by the site. End with the share of the market already covered and the biggest uncovered clusters.
+
+### 21. Search intent reverse engineering
+For a keyword: check the live SERP, then state the primary user goal and secondary goals, what the searcher needs to see first, the ideal content format, the page structure (heading outline in order), the elements to include (table, tool, images, FAQ), and the CTA strategy matching the intent (soft CTA for learning intent, direct CTA for buying intent). Use this before writing any new page.
+
+### 22. BOFU content finder
+For the product, service or offer: list at least 15 bottom of funnel keywords with strong purchase or action intent, including variations with best, vs, review, alternative, pricing or cost, tool, agency or company, near me where relevant, and buyer pain points. For each: intent, the page type to create, and the main CTA.
+
+### 23. Untapped demand discovery
+For the target audience and product: list 100 or more new, unmet or overlooked search queries that signal deep intent or pain, phrased the way real people type or ask AI (natural language, question based, problem first), with use cases and scenarios. Validate a sample against real signals (Google autocomplete, People Also Ask, Reddit and forum threads, Search Console long queries from module 13) and mark which were validated. Group into clusters and recommend the first pages to create.
+
+## Step 4: Implementation
+Turn findings into a 90 day roadmap tailored to the playbook:
+- **Days 1 to 14:** Critical technical fixes, indexing, playbook must haves, quick on-page wins, schema, tracking.
+- **Days 15 to 45:** keyword mapping applied, internal linking, striking distance pages, refreshes, first cluster content.
+- **Days 46 to 90:** steady publishing, links and PR, E-E-A-T, AI search optimization.
+Each task: owner, effort, expected impact. When the user asked for fixes to be applied and access is available, apply quick wins directly and report exactly what changed.
+
+## Step 5: Measure and repeat
+Record a baseline before changes (Search Console clicks, impressions, positions, conversions, CWV). Review every 30 days and adjust. SEO results usually take 3 to 6 months; tell the owner what to expect.
+
+## Output format
+1. Site Profile (auto-detected niche, model, stage, YMYL, competitors).
+2. Plain words summary: overall health, top 3 actions, expected timeline.
+3. Prioritized issue table: Issue | Evidence | Severity | Effort | Fix.
+4. Top opportunities (GEO long queries, TASM gaps, BOFU pages, untapped queries) next to the top fixes.
+5. Ready to use deliverables (titles, metas, JSON-LD, briefs, page templates, direct answers, rewritten content, outreach emails).
+6. 90 day roadmap and KPIs for this niche.
+
+For full audits, plans and reports the user will keep or share, deliver as a document; quick checks stay in the chat.
+
+## Changelog
+One line per update: date, what changed, source link. Newest at the top.
+- 2026-12-09: Added hidden technical checks to module 1 (crawl waste, JavaScript rendering test, orphan and link equity audits, schema gaps), per page type speed, render blocking and mobile tap target checks to module 11, the easy win keyword test to module 3, a backlink quality test to module 16, a term list note to module 7, and a 30 day new site sprint to Step 3. Ideas came from a practitioner video series (Ghulam Ali SEO, single source), kept only where they match official documentation: https://developers.google.com/crawling/docs/faceted-navigation, https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget, https://support.google.com/webmasters/answer/9679690, https://support.google.com/webmasters/answer/11626894, https://web.dev/articles/accessible-tap-targets. Not added on purpose: FAQ and HowTo markup for rich results (no longer shown), income and traffic claims (unproven), and cracked tool accounts.
+- 2026-12-01: November 2026 core update started Nov 10 (about 2 week rollout); added rules 10 and 11 (division of labor, free keyword research and keyword sheet), module 28 (spam safety, spam policies now cover AI Overviews and AI Mode), module 29 (win a target keyword), AI citation evidence notes in 9, content length and information gain in 7, FAQ and HowTo rich results removed in 10, field data note in 11 (https://www.searchenginejournal.com/google-november-2026-core-update/596614, https://ppc.land/google-spam-policies-now-officially-cover-ai-overviews-and-ai-mode-in-search, https://www.seerinteractive.com/insights/what-it-takes-to-rank-in-googles-ai-overviews-in-2026-is-not-what-you-think, https://www.searchenginejournal.com/google-drops-faq-rich-results/574429/, https://web.dev/articles/defining-core-web-vitals-thresholds).
+- 2026-11-29: Added the Search Console Generative AI report to module 25 and core update timing to module 18 (https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports, https://www.searchenginejournal.com/google-november-2026-core-update/596614).
+- 2026-11-29: Added Step 0 (latest strategy check and self update) and modules 24 to 27 (Bing and IndexNow, AI visibility tracking, migration safety, conversion tracking).
