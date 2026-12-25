@@ -8,7 +8,7 @@ No tool can guarantee rankings. This skill is built around verifying every findi
 
 - Evidence rule: every finding comes from something actually checked (live page, source, PageSpeed, Search Console), otherwise it is marked "not verified".
 - Niche playbooks: content/AdSense sites, calculators and tools, e-commerce, local business, agency/B2B, SaaS, affiliate, YMYL, news, marketplaces, multi-language.
-- 29 modules: technical SEO, on-page audit, keyword mapping, SERP teardown, topical authority, content creation, refresh, AI search, schema, Core Web Vitals, E-E-A-T, Search Console (including a long-query finder), programmatic SEO, link building, traffic drop diagnosis, reporting, Bing and IndexNow, AI visibility tracking, migration safety, analytics, spam-policy check, and a method to win a target keyword.
+- 32 modules: technical SEO, on-page audit, keyword mapping, SERP teardown, topical authority, content creation, refresh, AI search, schema, Core Web Vitals, E-E-A-T, Search Console (including a long-query finder), programmatic SEO, link building, traffic drop diagnosis, reporting, Bing and IndexNow, AI visibility tracking, migration safety, analytics, spam-policy check, a method to win a target keyword, AI crawler access, before and after deploy checks, and AI agent readiness.
 - White hat only: no bought links, private networks, cloaking or fake reviews.
 
 ## Install
