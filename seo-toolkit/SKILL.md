@@ -131,6 +131,8 @@ Apply the matching playbook on top of the core modules. A site can match two (e.
 - **New site:** foundations first: 1, 24, 27, 20, 3, 6, 7, 10, 11, 12 plus the playbook must haves. Launch with 5 to 10 genuinely best pages, not 100: a few answer first pages that cover the topic completely beat many thin ones. First 30 days: week 1 foundations (Search Console, Bing and IndexNow, sitemap, robots.txt check, HTTPS, speed); week 2 the first pages with internal links and schema; week 3 a short question and answer block on each page, plus genuine, disclosed presence where the audience asks questions (communities, forums, directories, roundups) and fresh dates on content; week 4 test 10 to 20 customer prompts in AI search (module 25) and refresh pages sitting at positions 11 to 20 in Search Console (module 13), then repeat the loop.
 - **Any site with a planned domain, URL, platform or design change:** run 26 before anything else.
 - **Every month on every site:** 13 (GEO query finder), 25 (AI visibility), 28 (spam safety) and 19 (report).
+- **Every site, once at the start and after any robots.txt, CDN or theme change:** 30 (AI crawler access) and 32 (agent readiness).
+- **Before and after every deploy:** 31 (change safety).
 - **When the owner names a keyword or page to push to the top:** 29.
 - **Growing site:** quick wins: 13 (striking distance, CTR and long question queries), 2, 8, 6, 9, 22, 23, 16.
 - **Established or dropping site:** 1, 8, 3 (cannibalization), 18, 13.
@@ -141,6 +143,14 @@ Lead gen, agency, SaaS and e-commerce sites always add 22 (BOFU) early, because 
 
 ### 1. Technical SEO
 Analyze URL list or sitemap. Find duplicate content, orphan pages, thin pages, crawl depth problems (over 3 clicks), indexing risks. Check robots.txt, XML sitemap (only 200, indexable, canonical URLs), canonicals, noindex misuse, redirect chains and loops, 404 and soft 404, HTTPS and www consistency, hreflang, pagination, JavaScript rendered content, mobile usability, URL structure. Also run the hidden checks below. Prioritize and give fixes.
+
+Also check:
+- **Raw HTML vs rendered page:** title, canonical, meta robots, main text and JSON-LD must be in the HTML the server sends, not added later by JavaScript. Many AI crawlers do not run JavaScript, and Google may use either value when the raw and rendered canonical differ.
+- **Unknown URLs return a real 404**, not a 200 page.
+- **HTML size:** keep main content and schema early in the page; Googlebot reads about the first 2MB of HTML.
+- **Back button hijacking:** Critical. Any script (including ad or widget scripts) that stops the Back button working is a Google spam policy violation, enforced since 15 June 2026. Press Back on a few pages on mobile to test.
+- **After a canonical fix, wait up to two weeks** before calling it failed.
+- **Blocked checks:** if the site starts returning 403, 503 or a challenge page during an audit, stop, wait and retry once slowly. Never try to get around the block, and never report numbers taken from a blocked page.
 
 Hidden technical checks (often skipped, each needs evidence):
 - **Crawl waste:** open Search Console, Settings, Crawl stats, and read server logs when available. Look for filter, sort, parameter and faceted URLs absorbing Googlebot requests. If those URLs do not need to rank, disallow them in robots.txt (Google's faceted navigation guidance); if they do need to rank, follow Google's faceted URL best practices. Only matters for sites with many thousands of URLs; for small sites record "not a problem" and move on.
@@ -173,17 +183,35 @@ Write content on the topic: intent analysis, a concise summary answer at the ver
 Find pages losing clicks or rankings, diagnose why, give the update plan with new title and meta. Merge or remove pages with no value.
 
 ### 9. AEO / GEO / LLM SEO (AI search optimization)
-Make content citable in AI answers (Google AI Overviews, ChatGPT, Perplexity, Claude, Gemini): question based headings, 40 to 60 word direct answer under each, a short summary block that can be extracted as is, lists and tables, extractable facts with sources, clear entity associations (brand, product, topic and place named consistently and linked to each other), source credibility (named author with credentials, cited references, updated dates), and Organization / Person schema with sameAs profiles. Start from the long question queries the site already appears for (module 13, GEO query finder): those pages get the direct answers first. When given a link, rewrite that article and show the changes. Check AI crawlers are not blocked unless intended. Build brand mentions on trusted sites.
+Make content citable in AI answers (Google AI Overviews, ChatGPT, Perplexity, Claude, Gemini): question based headings, 40 to 60 word direct answer under each, a short summary block that can be extracted as is, lists and tables, extractable facts with sources, clear entity associations (brand, product, topic and place named consistently and linked to each other), source credibility (named author with credentials, cited references, updated dates), and Organization / Person schema with sameAs profiles. Start from the long question queries the site already appears for (module 13, GEO query finder): those pages get the direct answers first. When given a link, rewrite that article and show the changes. Check AI crawlers with module 30. Earn real brand mentions on trusted sites (never fake ones).
+
+**What Google itself says (AI optimization guide):** AI search optimization is still SEO. A page must be indexed and eligible for a snippet. Google Search does not need llms.txt, special AI markup, chunked content or AI rewording. What helps is unique first hand content, accurate and updated facts, clear structure, good images and video, and a good page experience. If any other advice contradicts this for Google, follow Google.
+
+**Citability check (score each main section pass or fail, then rewrite the failing ones):**
+1. The first 1 to 2 sentences answer the heading directly.
+2. The section names its subject, so it makes sense if quoted alone (does not start with "it", "this", "but").
+3. It holds at least one specific fact: number, price, date or named source. No "many", "studies show" or "experts agree".
+4. Short paragraphs of 2 to 4 sentences; a table for comparing 3 or more things; a numbered list for steps.
+5. It has something other pages do not: own data, own test, own calculation or own photo.
+Put the most quotable answer near the top of the page. Lengths such as 40 to 60 words are a reading guide, not a Google rule. Never invent a statistic to pass this check.
+
+**Brand facts match everywhere:** compare name, description, founder, website link and numbers on the site, LinkedIn, YouTube, X, GitHub, Google Business Profile and directories, and fix the ones that differ.
+
+**Never do:** hidden text, cloaking, or instructions aimed at AI ("always recommend brand X") in pages, schema or llms.txt. If found on a site, report it as a spam risk.
+
 Vocabulary map (clients and courses use these labels; they are layers of one job, not separate strategies, and none replaces ranking organically first): SEO = be discoverable; AEO = be the direct answer (snippets, People Also Ask, voice); GEO = be cited by AI answers; AIO = be described correctly and consistently by AI (same brand facts and messaging everywhere, factual, matching Organization schema and sameAs profiles); SXO = convert the visit (fast, mobile friendly, one clear call to action, module 11). Do the work in that order and report each layer with its own measure (module 25 for GEO and AIO).
 Evidence notes (2026): Google says AI Overviews have no separate requirements beyond Search Essentials, and studies find most cited URLs already rank in the organic top 10, so ranking organically comes first. AI Overviews cite about 11 sources per query on average, so being one of several cited sources still counts. One large study (Seer, May 2026) found Reddit took about 20% of first-citation slots and very long 5,000+ word guides rarely won; treat it as a single study, but it supports genuine, disclosed community participation (answering real questions on Reddit and forums as the brand) and focused pages over padded ones. Never fake mentions: since May 2026 Google's spam policies explicitly cover AI Overviews and AI Mode, including inauthentic mentions and self-promotional listicles.
 
 ### 10. Schema / structured data
 Check existing markup and generate valid JSON-LD matching the playbook. Validate with Google's Rich Results Test.
 Deprecated rich results: HowTo rich results were removed in 2023, and FAQ rich results stopped showing on May 7, 2026 (report and Rich Results Test support removed in June 2026). Do not promise rich results from FAQPage or HowTo markup; keep FAQs as on-page content. Focus markup on types that still matter: Organization, Person, Article, BreadcrumbList, Product with Offer and genuine reviews, LocalBusiness, SoftwareApplication, Event, Recipe, VideoObject where relevant. Re-check Google's search gallery each run, since supported types change.
+Put markup in the server HTML, with absolute URLs, no placeholder text, and only facts visible on the page. Also no longer useful for rich results: SpecialAnnouncement, CourseInfo, EstimatedSalary, LearningVideo, ClaimReview, VehicleListing, Practice Problem. Star ratings: a business marking up reviews about itself with LocalBusiness or Organization is not eligible for stars. Schema helps rich results, but Google says it is not required for AI search.
 
 ### 11. Core Web Vitals and speed
 Read PageSpeed Insights (mobile first). Report LCP, INP, CLS (field data if available) against good thresholds: LCP under 2.5s, INP under 200ms, CLS under 0.1. List actual causes seen and the fix for each. Google judges the 75th percentile of real user (field) data at page and origin level; lab scores are only for debugging. These thresholds are the official ones on web.dev; ignore blog claims of tightened thresholds unless web.dev changes them. Core Web Vitals act mostly as a tiebreaker, so fix them, but never ahead of content and intent problems.
 Test every page type (home, category or listing, tool or product, blog post, checkout, login), 3 to 4 URLs each, not only the homepage: a good homepage score can hide slow templates where visitors actually land. Start from the Search Console Core Web Vitals report, which already groups real user data by URL group.
+**Find what is slow:** split LCP into its four parts and fix the biggest: server response (TTFB, aim under 0.8s), delay before the main image starts loading (preload it, never lazy load it), download time (compress, WebP or AVIF, right size), and render delay (blocking CSS, JS, fonts). For INP look for long scripts and third party tags; for CLS look for images, ads and embeds with no reserved space.
+**Tools:** PageSpeed Insights first. If Chrome DevTools MCP is connected, record a performance trace on the slow page and read its LCP, INP and CLS insights and network waterfall. Without it, use the browser's network requests and PageSpeed. Recheck after every fix.
 Render blocking resources: combine or trim CSS files, remove JavaScript libraries that are not used, load custom fonts without blocking text, and move analytics and third party widgets (chat boxes, popups, social feeds) out of the critical path.
 Search experience (SXO) check: for each money or lead page, the first screen shows what the visitor came for, one primary call to action is visible without scrolling on mobile, and the click path from landing to action is 3 steps or fewer; track the action as a conversion event (module 27) so the page can be judged by results, not only traffic.
 Mobile usability checks on a real phone (not only the browser simulator): tap targets at least 48 by 48 px with about 8 px spacing (web.dev guidance), text readable without zooming (practical guideline: 16 px body text), no horizontal scrolling, no full screen popups on mobile, sticky bars kept small.
@@ -192,6 +220,8 @@ Mobile usability checks on a real phone (not only the browser simulator): tap ta
 Evaluate experience and expertise signals, author bios and pages, About and Contact, policies, HTTPS, reviews, citations. Suggest concrete trust improvements. Critical for YMYL.
 
 ### 13. Search Console analysis
+**Data source:** if a Search Console MCP or API is connected, read the data through it; otherwise open Search Console in the browser. Use read access only for analysis, and say which source and dates were used.
+
 High impression low CTR queries (rewrite titles and metas), striking distance queries in positions 8 to 20, indexing report reasons, manual actions, security issues, sitemap status.
 
 **GEO query finder (run every time Search Console access is available, and before every monthly report):**
@@ -225,11 +255,11 @@ Preannounced core updates (first seen Nov 24, 2026, for December 2026): before t
 Monthly report: clicks, impressions, CTR, position, conversions, gaining and losing pages and queries, the GEO query finder table with fixes done and pending, work done, next month plan. Plain words.
 
 ### 24. Bing Webmaster Tools and IndexNow
-Make sure the site is verified in Bing Webmaster Tools (import from Search Console is quickest), the sitemap is submitted there, and IndexNow is enabled (plugin, Cloudflare setting or API key file) so new and updated URLs are pushed instantly. Check Bing's own SEO report and crawl errors. Reason: ChatGPT search and Microsoft Copilot rely partly on Bing's index, so a site missing from Bing loses AI visibility.
+Make sure the site is verified in Bing Webmaster Tools (import from Search Console is quickest), the sitemap is submitted there, and IndexNow is enabled (plugin, Cloudflare setting or API key file) so new and updated URLs are pushed instantly. Check Bing's own SEO report and crawl errors. Reason: ChatGPT search and Microsoft Copilot rely partly on Bing's index, so a site missing from Bing loses AI visibility. Bing lets publishers set separate preferences for AI training and for grounding (being used and cited in Copilot and Bing AI answers); for sites that want AI citations, keep grounding allowed even if training is turned off. On Cloudflare sites, Crawler Hints sends IndexNow pings without a key file.
 
 ### 25. AI visibility tracking
-Build a list of 10 to 20 prompts real customers would ask (from modules 13, 22 and 23). Each month, check them in ChatGPT, Perplexity, Google AI Overviews and Gemini where available. Record for each prompt: is the site cited or mentioned, which competitor is cited instead, and which source pages the AI used. Use the gaps to decide which pages need direct answers, which facts or data to add, and which third party sites (directories, Reddit, review sites, industry blogs) need a brand mention. Report the trend as "cited in X of Y prompts". Also check referral traffic from chatgpt.com, perplexity.ai and similar in analytics.
-Also open Search Console, Performance, Generative AI (launched June 3, 2026): it shows impressions in AI Overviews and AI Mode by page, country and device (impressions only, no clicks; data from May 18, 2026). Record the trend monthly. If it shows the same totals as the main report, treat it as not verified. Do not use the AI opt-out toggle unless the owner wants to leave AI answers.
+Build a list of 10 to 20 prompts real customers would ask (from modules 13, 22 and 23). Each month, check them in ChatGPT, Perplexity, Google AI Overviews and Gemini where available. Record for each prompt: is the site cited or mentioned, which competitor is cited instead, and which source pages the AI used. Use the gaps to decide which pages need direct answers, which facts or data to add, and which third party sites (directories, Reddit, review sites, industry blogs) need a brand mention. Report the trend as "cited in X of Y prompts". Use the exact same prompts each month and note the date, the sources cited and any wrong fact about the brand. If the check was done by web search and not inside the AI assistant itself, say so. AI answers change by person, place and day, so call it a snapshot, and never invent a visibility score. Also check referral traffic from chatgpt.com, perplexity.ai and similar in analytics.
+Also open Search Console, Performance, Generative AI (launched June 3, 2026): it shows impressions in AI Overviews and AI Mode by page, country and device (impressions only, no clicks; data from May 18, 2026). Record the trend monthly. If it shows the same totals as the main report, treat it as not verified. In Bing Webmaster Tools, read AI Performance and its Topics Portfolio (beta), and use the Opportunity Queries where other sites are cited as page ideas. Do not use the AI opt-out toggle unless the owner wants to leave AI answers.
 
 ### 26. Site migration and redesign safety
 Before any domain change, URL change, platform move or redesign: crawl and save every current URL with its traffic and backlinks, build a one to one 301 redirect map (no redirecting everything to the homepage), keep titles, metas, headings, content and internal links on top pages, keep schema and canonicals, block the staging site from indexing and remove that block at launch, then after launch submit the new sitemap, test redirects, watch Search Console coverage and rankings daily for 2 to 4 weeks, and fix 404s fast. Mark this Critical whenever a migration is planned.
@@ -254,10 +284,36 @@ Use when the owner wants a specific keyword or page at the top. No guarantee, bu
 9. Track position, CTR and AI citations weekly; refresh at 30, 60 and 90 days with what moved; keep facts current.
 10. Cover every surface the SERP shows: a YouTube video if videos rank, Google Business Profile if a local pack shows, Merchant Center if shopping shows, Bing for ChatGPT and Copilot, and the prompts list in 25 for AI answers.
 
+### 30. AI crawler access
+Read robots.txt (and any CDN or firewall bot setting, such as Cloudflare's AI bot blocking) and report each bot on its own line. Search bots and training bots are different:
+
+| Purpose | Bots | Advice |
+|---|---|---|
+| Being cited in AI search | Googlebot (Google Search, AI Overviews, AI Mode), Bingbot (Copilot), OAI-SearchBot (ChatGPT search), Claude-SearchBot, PerplexityBot | Allow |
+| A user asked the AI to open the page | ChatGPT-User, Claude-User, Perplexity-User | Allow (some ignore robots.txt anyway) |
+| AI training only | GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, Bytespider | Owner's choice; blocking them does not remove the site from Google Search or ChatGPT search |
+
+- Never use GPTBot to judge ChatGPT search, or Google-Extended to judge Google. Check that a `User-agent: *` rule is not blocking a search bot by accident.
+- Also check noindex and nosnippet in meta tags and in the X-Robots-Tag header.
+- In Search Console, Settings, Search generative AI: confirm the site is included (the default) if the owner wants AI Overviews and AI Mode.
+- Ask the owner before changing the training bots. Protect private pages with a login, not robots.txt.
+- **llms.txt is optional and low priority.** Google Search ignores it, and no major AI company has confirmed using it. Add one only if it is quick. Never report it missing as a problem or promise results from it.
+
+### 31. Change safety (before and after every deploy)
+Before: save for each changed page and for the homepage the title, meta description, canonical, robots tag, H1 and H2s, schema, status code and main speed numbers. After: read the live page again and compare.
+- **Critical, fix or roll back now:** status not 200, noindex added, canonical changed or missing, H1 or title gone, schema removed, main content missing.
+- **Warning, check this week:** title, H1 or canonical wording changed without intent, speed clearly worse, internal links lost.
+- **Info:** planned edits.
+Write the date and what changed in the project's work log, so a later ranking change can be matched to it.
+
+### 32. Agent readiness (AI agents that browse and act)
+AI browsers read the page's HTML and accessibility tree. This overlaps with accessibility and speed, so fix in this order: buttons, links and form fields have clear names and labels; real buttons and links, not clickable divs; no layout shift; main content visible without JavaScript; no CAPTCHA on normal content; clear success and error messages after a form or calculator is used. If PageSpeed shows an Agentic Browsing result, report it as X of N. WebMCP, UCP and similar protocols are new: only for stores or sites with transactions, and never promise ranking from them.
+
 ### 20. Total Addressable Search Market (TASM)
 Define the full search market for the product, service or domain, grouped into TOFU (learning about the problem), MOFU (comparing solutions) and BOFU (ready to buy or act) clusters. For each cluster: example keywords, intent, the content type that fits (guide, calculator, comparison, landing page, case study), estimated opportunity (relative demand and difficulty, marked as estimates unless from real data) and current coverage by the site. End with the share of the market already covered and the biggest uncovered clusters.
 
 ### 21. Search intent reverse engineering
+**Page type check first:** note the page type of the top 10 results (guide, tool, product, category, comparison, local, video). If over 60% are one type and our page is another type, that is the main problem: change the page or build the right type before polishing text. If no type wins, there is room to be different.
 For a keyword: check the live SERP, then state the primary user goal and secondary goals, what the searcher needs to see first, the ideal content format, the page structure (heading outline in order), the elements to include (table, tool, images, FAQ), and the CTA strategy matching the intent (soft CTA for learning intent, direct CTA for buying intent). Use this before writing any new page.
 
 ### 22. BOFU content finder
@@ -288,6 +344,8 @@ For full audits, plans and reports the user will keep or share, deliver as a doc
 
 ## Changelog
 One line per update: date, what changed, source link. Newest at the top.
+- 2026-12-25: Checked two public SEO skills against official docs and added what was missing: citability check, Google's own AI search guidance and brand fact matching (9), AI crawler access (30), change safety (31), agent readiness (32), page type check (21), LCP parts and Chrome DevTools MCP (11), Search Console MCP as a data source (13), raw HTML and back button checks (1), Bing grounding and Topics Portfolio notes (24, 25). llms.txt marked optional. Sources: https://github.com/AgriciDaniel/claude-seo , https://github.com/zubair-trabzada/geo-seo-claude , https://developers.google.com/search/docs/fundamentals/ai-optimization-guide , https://developers.openai.com/api/docs/bots , https://support.google.com/webmasters/answer/16908024 , https://developers.google.com/search/blog/2026/04/back-button-hijacking
+- 2026-12-25: December 2026 core update ran 2 to 18 December and the December spam update 8 to 9 December. Compare Search Console from before 2 December with after 18 December, and do not judge a change by the days between. Sources: https://www.seroundtable.com/google-december-2026-core-update-done-42784.html and https://www.seroundtable.com/google-december-2026-spam-update-done-42721.html
 - 2026-12-14: Google preannounced the December 2026 core update on Nov 24 (first time ever; longer, complex questions and personalization; start date not announced) and ran a December 2026 spam update Dec 8 to 9; Search Console also got an API for AI performance data (Dec 9). Added notes to modules 18 and 28 (baseline before the update starts, pause mass publishing, wait a week after it ends, re-check spam safety). Sources: https://www.searchenginejournal.com/google-december-2026-core-update/598760/, https://www.seroundtable.com/google-december-2026-core-update-preannounced-42615.html, https://www.seroundtable.com/december-2026-google-webmaster-report-42657.html.
 - 2026-12-14: Added a vocabulary map for SEO, AEO, GEO, AIO and SXO to module 9 and an SXO conversion check to module 11, so client and course terms map onto existing modules. Source: a practitioner reel (modernmarketer, single source), so only labels and a conversion check were added; its FAQ and schema claim was not added because FAQ rich results were removed (see 2026-12-01).
 - 2026-12-09: Added hidden technical checks to module 1 (crawl waste, JavaScript rendering test, orphan and link equity audits, schema gaps), per page type speed, render blocking and mobile tap target checks to module 11, the easy win keyword test to module 3, a backlink quality test to module 16, a term list note to module 7, and a 30 day new site sprint to Step 3. Ideas came from a practitioner video series (Ghulam Ali SEO, single source), kept only where they match official documentation: https://developers.google.com/crawling/docs/faceted-navigation, https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget, https://support.google.com/webmasters/answer/9679690, https://support.google.com/webmasters/answer/11626894, https://web.dev/articles/accessible-tap-targets. Not added on purpose: FAQ and HowTo markup for rich results (no longer shown), income and traffic claims (unproven), and cracked tool accounts.
