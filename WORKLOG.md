@@ -1,0 +1,8 @@
+# Work log
+
+Newest at the top. One line per change: date, what changed, what is open.
+
+- 2026-12-27: Added final check by hand, clusters before single stuck pages, give edits time, foundational links and no automated link building, work log first (rule 12). Added this log and CLAUDE.md. Open: the copy saved in the Claude account is shorter than this one.
+- 2026-12-27: Added the daily, weekly and monthly SEO routine (module 35), Ubersuggest as an optional source, README for 35 modules.
+- 2026-12-26: Search Console AI clicks, January 2027 core update note, statistics page, link gap, comparison pages, site brief, query fan-out.
+- 2026-12-25: Modules 30 to 34 added, changelog shortened.
