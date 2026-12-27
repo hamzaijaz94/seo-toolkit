@@ -23,7 +23,7 @@ No one can guarantee rankings. This skill maximizes the chance of success by (1)
 8. If something must be asked, ask it as multiple choice with a recommended option, then continue. Do not ask what can be detected from the site.
 9. Search Console indexing quota is limited: check which URLs are already indexed and only request indexing for new or changed URLs.
 10. Division of labor: the user handles only payments, passwords, verification codes and bank or PIN steps; never type those, stop and ask. Claude does everything else (research, writing, fixes, Search Console and Bing clicks, scheduled follow-ups).
-11. Free keyword research by default, no paid tools needed: Google autocomplete, People Also Ask, related searches, Google Trends, Reddit and forums, competitor sitemaps and titles, Bing suggestions, and Search Console once live. Keep one keyword sheet per site (keyword, intent, funnel stage, content type, target URL, opportunity H/M/L with the reason, idea source, status) and update it after every research run. Never invent search volumes or difficulty scores. Optional paid data: if the owner already has a keyword data MCP or API connected (for example DataForSEO, pay as you go), use it for real volumes and SERP data, name it as the source, and tell the owner the expected cost before large pulls. Never require it, and never tell the owner to pre-approve every tool call.
+11. Free keyword research by default, no paid tools needed: Google autocomplete, People Also Ask, related searches, Google Trends, Reddit and forums, competitor sitemaps and titles, Bing suggestions, and Search Console once live. Keep one keyword sheet per site (keyword, intent, funnel stage, content type, target URL, opportunity H/M/L with the reason, idea source, status) and update it after every research run. Never invent search volumes or difficulty scores. Optional paid data: if the owner already has a keyword data MCP or API connected (for example DataForSEO, pay as you go), use it for real volumes and SERP data, name it as the source, and tell the owner the expected cost before large pulls. The Ubersuggest connector also works on a free account (its plan decides how much data comes back); never spend its credits or upgrade a plan without the owner's yes. Never require it, and never tell the owner to pre-approve every tool call.
 
 ## Step 0: Latest strategy check and self update (every time the skill is used)
 Before starting the task, search the web for what changed in SEO recently (at least the last 3 months, and everything since the newest Changelog date):
@@ -136,6 +136,7 @@ Apply the matching playbook on top of the core modules. A site can match two (e.
 - **SEO sold or run as a monthly service:** 34.
 - **Every site, once at the start and after any robots.txt, CDN or theme change:** 30 (AI crawler access) and 32 (agent readiness).
 - **Before and after every deploy:** 31 (change safety).
+- **Between audits, on every live site:** 35 (daily, weekly and monthly routine). Run it when the user says "SEO routine", "daily SEO", "weekly SEO" or "monthly SEO".
 - **When the owner names a keyword or page to push to the top:** 29.
 - **Growing site:** quick wins: 13 (striking distance, CTR and long question queries), 2, 8, 6, 9, 22, 23, 16.
 - **Established or dropping site:** 1, 8, 3 (cannibalization), 18, 13.
@@ -187,6 +188,7 @@ Write content on the topic: intent analysis, a concise summary answer at the ver
 
 ### 8. Content refresh and decay
 Find pages losing clicks or rankings, diagnose why, give the update plan with new title and meta. Merge or remove pages with no value.
+**Honest dates:** change the "updated" date only when the content really changed. Google's rater guidelines (December 2026) put pages with fake fresh dates at Low or Lowest. An old page that is clearly dated and still correct can be fine; label past information as past.
 
 ### 9. AEO / GEO / LLM SEO (AI search optimization)
 Make content citable in AI answers (Google AI Overviews, ChatGPT, Perplexity, Claude, Gemini): question based headings, 40 to 60 word direct answer under each, a short summary block that can be extracted as is, lists and tables, extractable facts with sources, clear entity associations (brand, product, topic and place named consistently and linked to each other), source credibility (named author with credentials, cited references, updated dates), and Organization / Person schema with sameAs profiles. Start from the long question queries the site already appears for (module 13, GEO query finder): those pages get the direct answers first. When given a link, rewrite that article and show the changes. Check AI crawlers with module 30. Earn real brand mentions on trusted sites (never fake ones).
@@ -230,6 +232,8 @@ Evaluate experience and expertise signals, author bios and pages, About and Cont
 ### 13. Search Console analysis
 **Data source:** if a Search Console MCP or API is connected, read the data through it; otherwise open Search Console in the browser. Use read access only for analysis, and say which source and dates were used.
 
+**Rank tracker warning:** since mid December 2026 many rank tools see only about the top 30 results, so for positions below 30 trust Search Console's average position and do not read a sudden "> 30" in a tool as a drop.
+
 High impression low CTR queries (rewrite titles and metas), striking distance queries in positions 8 to 20, indexing report reasons, manual actions, security issues, sitemap status.
 
 **"Crawled, currently not indexed" routine:** Google says this status is common and not always a problem, so skip feeds, parameters and pages that do not matter. For pages that do matter, take 1 or 2 a week: check them in URL Inspection for blockers, compare with the pages that rank, then improve (information gain, module 7), merge or remove. Add internal links to the page (6). Request indexing once, only after a real improvement, and recheck after a few weeks; improving a page does not guarantee indexing. "Discovered, currently not indexed" is different: Google has not crawled the page yet, so look at internal links, sitemap and server speed.
@@ -258,7 +262,7 @@ Template generator: for a keyword framework (e.g. "[service] cost in [city]", "[
 **Not allowed, even if a video or tool sells it:** paying for guest posts or link insertions that pass ranking credit, "you link to me, I link to you" deals at scale, automatic backlink exchange pools, and reselling links to clients. Google lists these as link spam. A paid or sponsored placement must carry rel="sponsored" or nofollow. Donate to or sponsor a local or niche nonprofit because it is a good cause and good for the brand; treat a donor page link as sponsored, not as an SEO tactic.
 
 ### 17. Local SEO
-Google Business Profile, NAP consistency, citations, reviews, location pages, LocalBusiness schema, local links.
+Google Business Profile, NAP consistency, citations, reviews, location pages, LocalBusiness schema, local links. Keep the profile alive with the Google Business Profile lines of module 35: review replies, a weekly update, and a monthly look at calls and direction requests.
 
 ### 18. Traffic drop diagnosis
 After a core update, wait at least one full week after Google marks the rollout complete, then compare that week with the week before the rollout began (Google's own guidance). Compare drop date with known Google updates, check technical causes, tracking errors, seasonality, SERP changes. Give the most likely cause with evidence and a recovery plan.
@@ -269,6 +273,7 @@ Monthly report: clicks, impressions, CTR, position, conversions, gaining and los
 
 ### 24. Bing Webmaster Tools and IndexNow
 Make sure the site is verified in Bing Webmaster Tools (import from Search Console is quickest), the sitemap is submitted there, and IndexNow is enabled (plugin, Cloudflare setting or API key file) so new and updated URLs are pushed instantly. Check Bing's own SEO report and crawl errors. Reason: ChatGPT search and Microsoft Copilot rely partly on Bing's index, so a site missing from Bing loses AI visibility. Bing lets publishers set separate preferences for AI training and for grounding (being used and cited in Copilot and Bing AI answers); for sites that want AI citations, keep grounding allowed even if training is turned off. On Cloudflare sites, Crawler Hints sends IndexNow pings without a key file.
+**Cloudflare "Share site and page insights":** it tells search and AI services which public pages exist and changed (not the page content or visitor data). It is on by default for new sites since 8 December 2026 and for existing sites from 15 January 2027. For sites that want to be found, leave it on; the owner can turn it off per domain under Agent Readiness, Overview.
 
 ### 25. AI visibility tracking
 Build a list of 10 to 20 prompts real customers would ask (from modules 13, 22 and 23). Each month, check them in ChatGPT, Perplexity, Google AI Overviews and Gemini where available. Record for each prompt: is the site cited or mentioned, which competitor is cited instead, and which source pages the AI used. Use the gaps to decide which pages need direct answers, which facts or data to add, and which third party sites (directories, Reddit, review sites, industry blogs) need a brand mention. Give each prompt a different intent (rewordings of one question count as one). Also record the tone: positive, neutral or negative. If it is negative or wrong, open the cited sources, fix our own pages first, then politely ask the source to correct factual errors. Report the trend as "cited in X of Y prompts". Use the exact same prompts each month and note the date, the sources cited and any wrong fact about the brand. If the check was done by web search and not inside the AI assistant itself, say so. AI answers change by person, place and day, so call it a snapshot, and never invent a visibility score. Also check referral traffic from chatgpt.com, perplexity.ai and similar in analytics.
@@ -336,6 +341,28 @@ Use when SEO is run as an ongoing monthly service.
 5. **Client portal:** one private page or sheet per client on one permanent link, updated in place. Sections: summary in plain words, rankings (33), clicks and impressions, work done, work planned, pages published, links earned, and what is needed from the client. No passwords or other clients' data in it.
 6. **Daily work log:** one line per piece of work: Date | Site | What was done | URL | Status (done, waiting, planned) | Result checked on. Log only work that was really done and checked live. The monthly report is built from this log.
 
+### 35. SEO routine (day, week, month)
+The small repeated work that keeps a site growing between audits. When the user asks for the routine, do every line that is due, skip lines that do not fit the site, and report in a few plain lines: what changed, what was done, what needs the owner.
+
+| Area | Once a day | Once a week | Once a month |
+|---|---|---|---|
+| Search Console | Look at the last 24 hours | Ask Google to index new or changed pages | Check the pages Google will not index and why |
+| Google Business Profile (local businesses only) | Answer new reviews in under a day | Post an update | Check calls and direction requests |
+| Blog and content | Write down one real customer question | Answer the best one in a post or on an existing page | Link the new posts from older, stronger pages |
+| AI search | Draft replies to new reviews for the owner to approve | Search the brand and 3 to 5 main questions in Google AI Mode | Check that AI crawlers can read the site (module 30) |
+
+**How to do it well:**
+- **Last 24 hours:** the Performance report has a 24 hours tab with hourly data that is only a few hours old, and the newest points are incomplete. Use it to catch a sudden fall, an error or the first traffic on a new page, never to judge a trend. Compare the same weekday, or 7 days against 7 days. A site with only a few clicks a day needs this look once a week, not daily.
+- **Indexing requests:** only new or really changed URLs, once each. Google says asking again for the same URL does not speed it up, there is a quota, and crawling can take days to weeks. For many URLs, rely on the sitemap.
+- **Pages not indexed:** open Search Console, Indexing, Pages, and take the reasons one by one. Leave intended noindex, redirects and canonical duplicates alone. For "Crawled, currently not indexed" and "Discovered, currently not indexed", improve or merge the page and add internal links before asking again.
+- **Customer questions:** collect them from sales chats, emails, reviews and support. A site with no customers yet uses long Search Console queries (module 13), People Also Ask, autocomplete and forums. Keep one running list with the date and source, and leave out private details about any person.
+- **Weekly answer:** first check whether a page already ranks for that question. If yes, improve that page; write a new post only when none does. One useful answer beats several thin posts.
+- **Linking:** give each new post 2 to 5 contextual links from related older pages, with natural anchor text.
+- **Review replies:** reply to real reviews only, thank or solve, and mention no private details. The owner approves the text before it is posted. Never write or buy reviews.
+- **AI Mode check:** note whether the site is cited, who is cited instead, and any wrong fact about the brand. Add it to the module 25 record.
+- **Respect the project's own rules:** if the work log sets a freeze or a gap between page edits, prepare the change and wait for that date.
+- Log each run in the project's work log with the date, so later ranking changes can be explained.
+
 ### 20. Total Addressable Search Market (TASM)
 Define the full search market for the product, service or domain, grouped into TOFU (learning about the problem), MOFU (comparing solutions) and BOFU (ready to buy or act) clusters. For each cluster: example keywords, intent, the content type that fits (guide, calculator, comparison, landing page, case study), estimated opportunity (relative demand and difficulty, marked as estimates unless from real data) and current coverage by the site. End with the share of the market already covered and the biggest uncovered clusters.
 
@@ -372,6 +399,7 @@ For full audits, plans and reports the user will keep or share, deliver as a doc
 
 ## Changelog
 One line per update: date, what changed, source link. Newest at the top.
+- 2026-12-27: Added the daily, weekly and monthly SEO routine (35), Ubersuggest as an optional free data source (rule 11), honest dates from the December 2026 rater guidelines (8), the rank tracker top 30 limit (13) and Cloudflare page insights (24). Sources: https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl , https://blog.cloudflare.com/ai-discovery/ , https://searchenginejournal.com/googles-rater-guidelines-add-guidance-on-old-pages-fake-dates/601118 , https://searchenginejournal.com/seo-pulse-two-core-updates-rank-check-wall-ga4-ai-report/602061 , https://github.com/ubersuggest/seo-skills
 - 2026-12-26: Search Console's Generative AI report now shows clicks and CTR (25). January 2027 core update preannounced on 16 December, no date yet, about freshness and longer questions: save a Search Console baseline now (18). Sources: https://developers.google.com/search/updates , https://www.similarweb.com/blog/insights/ai-news/ai-search-news-update/ , https://zahramirzaei.com/insights/seo-news-this-month/
 - 2026-12-26: From a 28 video playlist (Vasco's SEO Tips, Claude Code SEO; he sells an SEO tool and links, so his claims were checked): added statistics page, competitor link gap and link rules (16), comparison page set (22), prompt intent and tone (25), niche news rules (7), review markup rules (10). Corrected the old claim in 9 that most AI cited pages rank in the top 10. Left out: fake review schema, paid links and swaps, automatic backlink pool, auto rewritten news and videos, "number 1 in 24 hours". Sources: https://developers.google.com/search/docs/essentials/spam-policies , https://developers.google.com/search/docs/appearance/structured-data/review-snippet , https://developers.google.com/search/docs/fundamentals/creating-helpful-content , https://ahrefs.com/blog/link-building-case-study/ , https://authoritytech.io/curated/ranking-citation-gap-ai-search-2026
 - 2026-12-26: From two videos (WsCube Tech on Claude artifacts, Nico AI Ranking on Claude SEO skills), kept only what sources support: site brief file (Step 1), owner experience questions (7), query fan-out (9), crawled not indexed routine (13), optional paid data (rule 11, 25), parasite SEO warning (28). Left out: ranking through Claude artifacts, "allow all" tool approval, number 1 ranking claims. Sources: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide , https://support.google.com/webmasters/answer/7440203 , https://developers.google.com/search/docs/essentials/spam-policies , https://dataforseo.com/update/new-chatgpt-locations-in-llm-mentions-api , https://araptus.com/blog/claude-ai-seo-content-creation-artifacts (single check)
