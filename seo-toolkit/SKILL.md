@@ -175,8 +175,17 @@ Build keyword clusters by intent (informational, commercial, transactional, navi
 For each competitor page: keywords targeted, content strengths, format, depth, schema, freshness, link signals, missing topics, and exactly where our site can outperform.
 SERP teardown for a keyword: open the top 10 Google results and summarize what they share: page type, structure and headings, approximate word count, format (list, guide, tool, comparison, video), visuals (tables, images, calculators, charts), title and meta patterns, schema, SERP features present (AI Overview, PAA, snippets, video, local pack). Then say how to differentiate and outperform: what to match because Google clearly expects it, and what to add that none of them have.
 
+**Competitor freshness check (sitemap, free):** open the competitor's /sitemap.xml (or the sitemap named in its robots.txt), list the URLs with their lastmod dates and group them by section. Recent dates show where they are working now: new pages, refreshed pages, whole new sections. Treat lastmod as a hint only: if most URLs share one date, or everything says today, the site stamps dates automatically, so ignore them. Open the page and confirm what really changed before reporting it. Save the URL list with the date and compare it next month, since new URLs are stronger evidence than dates.
+
 ### 5. Content gap discovery
 For a topic: subtopics that should exist, questions users search (People Also Ask style), gaps most sites miss, and post ideas that build topical authority.
+
+**Keyword gap against a competitor (our Search Console export):**
+1. List the competitor's topics from its sitemap, titles and H1s (module 4), and check the live SERP for where it ranks. Use Ahrefs, Ubersuggest or another tool only if the owner already has it connected; never require a paid plan.
+2. Export our queries: Search Console, Performance, Search results, last 3 months, target country, Export.
+3. Compare: Keyword | Competitor page and position | Our page and position | Gap type (no page, weak page, page exists but no impressions) | Next action.
+4. A keyword missing from the export is not proof that we do not rank: the export stops at 1,000 rows and rare queries are hidden for privacy. Filter for that query in Search Console and check whether a page already exists before calling it a gap.
+5. Keep only gaps that fit our business and that we can answer better. Improve an existing page first; write a new one only when none fits, using the page brief (7). A person reviews every draft before it is scheduled or published.
 
 ### 6. Topical authority map, clusters and internal linking
 Build a topical map for the niche in three levels: main pillar pages, cluster topics under each pillar, and long tail supporting articles under each cluster. Mark which already exist on the site and which are missing, and order the missing ones by priority. Link supporting to cluster to pillar and back. Internal link map with anchor text. Fix orphans and deep pages. Add contextual links from strong pages to pages that need a push.
@@ -407,6 +416,7 @@ For full audits, plans and reports the user will keep or share, deliver as a doc
 
 ## Changelog
 One line per update: date, what changed, source link. Newest at the top.
+- 2027-01-01: Added competitor freshness check from sitemap lastmod (4) and keyword gap against our Search Console export (5). Idea from a Facebook reel (Engr Ameer Hamza); limits checked with Google. Left out: Ahrefs as a requirement. Sources: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap , https://support.google.com/webmasters/answer/12919797
 - 2026-12-30: Removed the line about cracked, shared or resold paid tool accounts (owner's decision).
 - 2026-12-28: Added a one screen page brief (7) and a 5 line Friday note (19). Working formats, not ranking claims; idea from a Facebook post listing 24 SEO skills, all other items were already covered.
 - 2026-12-27: Added advice from a working SEO after checking it: final check by hand (rule 1), clusters before single stuck pages (6), give page edits time (8), what foundational links are worth and no automated link building (16). Added work log first (rule 12). Link rules source: https://developers.google.com/search/docs/essentials/spam-policies#link-spam . The cluster and waiting time advice is practitioner experience, not a Google rule.
